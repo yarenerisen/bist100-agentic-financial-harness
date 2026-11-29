@@ -31,6 +31,10 @@ pip install -r ../requirements.txt
 python -m harness.run_agent --backend hf --model <adapter folder> --load-4bit "<question>"
 # the 5 reference scenarios (TR + EN) -> release/execution_traces.json
 python -m release.make_traces --backend hf --model <adapter folder> --load-4bit
+# live demo in the terminal (model loaded once, one trace per answer in release/live_traces/)
+python -m release.demo --model <adapter folder>
+# the same in the browser on http://127.0.0.1:8501 (local only)
+streamlit run release/ui.py -- --model <adapter folder>
 # a live question with a full trace
 python -m release.make_traces --backend hf --model <adapter folder> --load-4bit --question "<question>" --out release/live_trace.json
 ```

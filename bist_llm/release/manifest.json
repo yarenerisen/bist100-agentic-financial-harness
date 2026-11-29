@@ -1,8 +1,8 @@
 {
  "project": "BIST-Analyst: fine-tuned local LLM orchestrating deterministic financial-analysis tools",
  "repository": "https://github.com/yarenerisen/bist100-agentic-financial-harness",
- "code_commit": "5e6eff90bc7ab615c4803acfb2e9a2fc668e7bea",
- "created_at": "2026-11-28T03:55:14+0300",
+ "code_commit": "881c31e6d8751f7612bdcde7becf068e4b0ea68f",
+ "created_at": "2026-11-29T20:03:53+0300",
  "analysis_date": "2026-09-10",
  "base_model": {
   "name": "Qwen/Qwen3.5-4B",
@@ -360,6 +360,11 @@
     "path": "bist_llm/release/make_traces.py",
     "sha256": "cab6fde0c7bf80d24aa7b20d7043791c5df6df89d0be8d05b127ed1633e1d4fc",
     "bytes": 3142
+   },
+   {
+    "path": "bist_llm/release/ui.py",
+    "sha256": "39fdd6b1094fe8b5b27e4272974c68d7a6218d924dd3bfcf1a63aa5becbf50de",
+    "bytes": 6793
    },
    {
     "path": "bist_llm/research/__init__.py",
