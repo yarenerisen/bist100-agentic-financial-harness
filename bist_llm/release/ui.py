@@ -94,7 +94,7 @@ def show_answer(t, saved=None):
     st.html("".join(out))
 
     rows = tool_rows(t)
-    with st.expander(f"Tool calls ({len(rows)})"):
+    with st.expander(f"Tool calls ({len(rows)})", expanded=True):
         tbl = "".join(f'<tr><td><b>{esc(tool)}</b></td><td>{esc(json.dumps(args, ensure_ascii=False))}</td>'
                       f'<td class="{"bx-ok" if s == "ok" else "bx-err"}">{esc(s)}</td></tr>'
                       for tool, args, s in rows)

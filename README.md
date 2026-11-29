@@ -137,19 +137,19 @@ backtest correctness · tool-call count · latency
 `SASA` `TRALT` `FROTO` `ENKAI` `PGSUS` `MPARK` `EKGYO` `GUBRF` `TURSG` `ENJSA`
 `TTKOM` `OYAKC` `AKSEN` `ISMEN` `ARCLK` `ECILC` `MAVI` `PETKM` `TOASO` `KRDMD`
 
-Index membership is re-checked against each analysis date. The full sector
-map is in [`docs/universe.md`](docs/universe.md).
+Sector comparisons also use peer stocks (76 BIST stocks plus XU100, USD/TRY and EUR/TRY in the price data,
+2023-06-01 – 2026-09-10). The sector map is in [`docs/universe.md`](docs/universe.md) and `bist_llm/tools/core.py`.
 
 ## Data sources
 
 | Layer | Source |
 |-------|--------|
 | Market | Yahoo Finance (`yfinance`) and other legally accessible sources |
-| Fundamentals | Fintables (quarterly statements and ratios) |
+| Fundamentals | KAP financial report PDFs parsed by `bist_llm/data/parse_financials.py` (13 non-bank companies, 2024Q4 – 2026Q2) |
 | Disclosures | Public Disclosure Platform (KAP): official announcement timestamps |
 | Macro (Turkiye) | Central Bank of the Republic of Turkiye (CBRT, EVDS), Turkish Statistical Institute (TurkStat) |
 | Macro (global) | Federal Reserve (FOMC, fed funds target) |
-| News / speech | Licensed or legally accessible feeds, and selected public videos (STT) |
+| News / speech | Official timestamped events (KAP disclosures, CBRT/FOMC decisions); the local speech-to-text pipeline exists, but no approved videos are loaded |
 
 The main fundamental analysis uses the period after the IAS 29
 inflation-accounting switch, so all quarters are on a consistent basis.
@@ -167,25 +167,49 @@ bist100-agentic-financial-harness/
 │   ├── training/    prompts.py, generate_dataset.py, train/val/test.jsonl, labeling_rules.md,
 │   │                finetune_qlora.py, RUN_ON_KAGGLE.md
 │   ├── harness/     run_agent.py (stateful loop, modes A–E), validate.py, evidence.py, memory.py, evaluate.py
+│   ├── release/     manifest, training report, execution traces, knowledge base, live demo (demo.py, ui.py)
 │   └── research/    run_scenarios.py (scenario reports), plot_signals.py (charts)
 ├── notebooks/       Kaggle / Colab fine-tuning notebooks
-└── docs/            data_dictionary.md, universe.md, results/ (scenario reports), figures/
+└── docs/            REPORT.md, data_dictionary.md, universe.md, results/ (research reports, decision log), figures/
 ```
 
 ## Quick start
-
-> 🚧 Work in progress
 
 ```bash
 git clone https://github.com/yarenerisen/bist100-agentic-financial-harness.git
 cd bist100-agentic-financial-harness
 python -m venv .venv && source .venv/bin/activate
-pip install yfinance pandas pyarrow
+pip install -r requirements.txt            # install PyTorch with CUDA first for the model
 cd bist_llm
-python -m research.run_scenarios          # scenario reports → docs/results/
-python -m harness.evaluate --backend replay   # pipeline check
+python -m research.run_scenarios           # research reports -> docs/results/
+python -m harness.evaluate --backend replay   # pipeline check (reference answers)
+python -m release.demo --model <adapter folder>   # live demo with the fine-tuned model (NVIDIA GPU, offline)
 ```
-Training and local inference: see `bist_llm/training/RUN_ON_KAGGLE.md`.
+Running the released model, the live demo and the web UI: [`bist_llm/README.md`](bist_llm/README.md).
+Training: `bist_llm/training/finetune_qlora.py` (settings in the report).
+
+## Deliverables
+
+| Deliverable | Where |
+|---|---|
+| Source code and environment | this repository, `requirements.txt`, `bist_llm/README.md` |
+| Study universe and sector map | `docs/universe.md`, `bist_llm/tools/core.py` |
+| Data dictionary | `docs/data_dictionary.md` |
+| Sector laggard / catch-up report | `docs/results/01_sector_catch_up.md` |
+| Weekday and multi-day pattern report | `docs/results/02_weekday_patterns.md` |
+| Technical reversal-event report | `docs/results/03_technical_reversals.md` |
+| Quarterly fundamentals and price-reaction report | `docs/results/04_fundamentals_price_reaction.md` |
+| Macro and contextual evidence report | `docs/results/05_macro_context.md` |
+| Backtests and benchmark comparisons | `docs/results/01_sector_catch_up.md`, `03_technical_reversals.md`, `06_strategy_variants.md` (vs buy-and-hold and XU100, after costs) |
+| MCP tool definitions and stateful harness | `bist_llm/mcp_server.py`, `bist_llm/tools/registry.py`, `bist_llm/harness/run_agent.py` |
+| Decision log and replay | `docs/results/07_decision_log_replay.md` |
+| Agent-harness experiment comparison | `docs/REPORT.md` section 8 (ablation A–E, base vs fine-tuned) |
+| Fine-tuned model | LoRA adapter (shared separately), SHA-256 and all file hashes in `bist_llm/release/manifest.json` |
+| Training data and hyperparameters | `bist_llm/training/*.jsonl`, `bist_llm/release/training_report.json` |
+| Knowledge base | `bist_llm/release/knowledge_base.json` |
+| Execution traces | `bist_llm/release/execution_traces.json` (reference scenarios), `bist_llm/release/live_check_traces.json` |
+| Final technical report | `docs/REPORT.md` |
+| Classroom demonstration | `bist_llm/release/demo.py` (terminal), `bist_llm/release/ui.py` (browser) |
 
 ## Team
 

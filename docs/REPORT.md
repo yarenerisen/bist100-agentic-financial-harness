@@ -98,6 +98,8 @@ decisions generalise. Decision quality is measured on held-out tickers in sectio
 ## 7. Running the model locally
 - Transformers (used for every number in this report): `python -m harness.run_agent --backend hf --model <adapter> --load-4bit "<question>"`
   loads Qwen/Qwen3.5-4B in 4-bit with the LoRA adapter; it needs ~6 GB of GPU memory and no internet once the base model is cached.
+- Live demo (model loaded once): terminal `python -m release.demo --model <adapter>` or browser
+  `streamlit run release/ui.py -- --model <adapter>` (served on 127.0.0.1 only); each answer is saved as a full trace.
 - Optional: a merged Q4_K_M GGUF (~3 GB) with llama.cpp (`--backend llamacpp`) or Ollama (`--backend ollama`); the raw
   backends send the exact training-format prompt.
 - The harness refuses non-localhost model endpoints, so no cloud AI API is called.
@@ -251,6 +253,10 @@ Live question (offline, from `bist_llm/`):
 python -m release.make_traces --backend hf --model <adapter folder> --load-4bit \
     --question "<question>" --out release/live_trace.json
 ```
+
+Decision log and replay: every answer is logged with prompts, model turns, tool calls and outputs, gate decisions,
+evidence bundle (each number mapped to its tool field), decoding parameters, adapter SHA-256 and code commit; replaying
+the 10 reference-scenario logs re-executes every tool call and reproduces all outputs (`docs/results/07_decision_log_replay.md`).
 
 ## 11. Limitations
 - Fundamentals cover 13 companies from 2024Q4; quarterly values are YTD differences under TMS 29 (approximate);
