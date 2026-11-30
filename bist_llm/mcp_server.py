@@ -1,4 +1,4 @@
-"""MCP server exposing the deterministic tools (brief §22) over stdio.
+"""MCP server exposing the deterministic tools over stdio.
 
 The tools, argument validation, 2026-09-10 look-ahead block and compact outputs are exactly those of tools/registry.py,
 which the harness also calls in-process. build_evidence_bundle returns the evidence bundle of a logged analysis.

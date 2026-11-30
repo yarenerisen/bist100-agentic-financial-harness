@@ -180,7 +180,7 @@ def s1(lang, split, forced=None):
         return None
     w = rk["weakest"]; wr = rk["ranking"][0]
     fund = macro = None
-    if True:   # always: catch-up needs structural vs temporary lag (brief §11, final-test Q1); want_fund only words the question
+    if True:   # always: catch-up needs structural vs temporary lag; want_fund only words the question
         # train: half the rows read the synthetic file (as s4 does), so the rare candidate state is not limited to the
         # 13 companies with KAP data; the other half keeps the "fundamentals not loaded -> INVESTIGATE" case
         real_csv = macro_fund.FUND_CSV
