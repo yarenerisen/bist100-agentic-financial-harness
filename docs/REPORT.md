@@ -158,6 +158,8 @@ Level E is the same first 40 rows taken from the full 143-row run. These 40 rows
 
 Reproducibility (v5, first 15 test rows, each run 3 times at temperature 0): 100% identical states, tool calls and
 answers.
+The reference-scenario traces (10) and the live-style check traces (20) were regenerated with the final code
+(commit `1bae93a`) one day after the first run: all 30 states, tool calls and answer texts are identical.
 
 Without tools neither model can answer in the required form. Fine-tuning gives most of the gain; the validator and the
 gates turn the remaining invalid answers into labelled fallbacks instead of wrong answers.
