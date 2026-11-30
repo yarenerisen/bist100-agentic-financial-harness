@@ -10,7 +10,7 @@ The demo runs on the team laptop with the NVIDIA GPU (the model needs it). The U
 pulled onto that laptop for the presentation. You can build and test it fully without a GPU (see "Developing without
 the model").
 
-## Rules (from the project brief and the report)
+## Rules (from the report)
 1. **Local only.** The page is served on `127.0.0.1`; nothing is sent to the internet (no CDN fonts or scripts, no
    telemetry, no cloud API). The demo laptop may be offline.
 2. **Display only.** Show `trace["answer"]` and the tool outputs exactly as the harness returns them. Do not shorten,

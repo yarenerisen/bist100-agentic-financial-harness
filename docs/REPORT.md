@@ -31,7 +31,7 @@ computes numbers itself, never gives investment advice, and uses no data publish
 - **Registry guarantees:** argument validation, `LOOKAHEAD_BLOCKED` for any date after 2026-09-10, compact model-facing output.
 - **MCP:** `bist_llm/mcp_server.py` serves the same 16 tools plus `build_evidence_bundle` over MCP (stdio), with the same
   validation and look-ahead block; the harness calls the registry in-process.
-- **Stateful harness** (`bist_llm/harness/run_agent.py`, `STATES`): the 16 states of the project brief, START →
+- **Stateful harness** (`bist_llm/harness/run_agent.py`, `STATES`): the ordered workflow states, START →
   SELECT_UNIVERSE → LOAD_MARKET_DATA → CHECK_DATA_QUALITY → CALCULATE_TECHNICALS → RUN_SECTOR_RELATIVE_ANALYSIS →
   RUN_PATTERN_AND_REVERSAL_ANALYSIS → LOAD_FUNDAMENTALS → LOAD_MACRO_CONTEXT → LOAD_NEWS_AND_SPEECH_CONTEXT →
   BUILD_EVIDENCE → PREVIEW_STRATEGIES → RUN_BACKTEST → RISK_GATE → GENERATE_EXPLANATION → HUMAN_REVIEW → LOG_AND_CLOSE.

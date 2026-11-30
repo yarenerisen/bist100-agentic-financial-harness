@@ -1,6 +1,6 @@
 """Stateful inference harness: model proposes tool calls, harness validates & executes them, then validates the answer.
 
-States (project brief §23, see STATES): START -> SELECT_UNIVERSE -> LOAD_MARKET_DATA -> CHECK_DATA_QUALITY
+Workflow states (see STATES): START -> SELECT_UNIVERSE -> LOAD_MARKET_DATA -> CHECK_DATA_QUALITY
   -> CALCULATE_TECHNICALS -> RUN_SECTOR_RELATIVE_ANALYSIS -> RUN_PATTERN_AND_REVERSAL_ANALYSIS -> LOAD_FUNDAMENTALS
   -> LOAD_MACRO_CONTEXT -> LOAD_NEWS_AND_SPEECH_CONTEXT -> BUILD_EVIDENCE -> PREVIEW_STRATEGIES -> RUN_BACKTEST
   -> RISK_GATE -> GENERATE_EXPLANATION -> HUMAN_REVIEW -> LOG_AND_CLOSE
@@ -28,7 +28,7 @@ from harness import memory  # noqa: E402
 LOG_DIR = ROOT / "logs"
 MAX_TOOL_CALLS = 6
 TOOL_JSON = lambda r: json.dumps(r, ensure_ascii=False, separators=(",", ":"))
-# Workflow states (brief §23) with the agent role responsible for each (brief §20) and the tools the model may call in
+# Workflow states with the agent role responsible for each and the tools the model may call in
 # it. The model's tool call chooses the state; states only move forward, so a call to an earlier state is rejected.
 # States without model tools are run by the harness itself (universe, quality gate, evidence, risk gate, log).
 STATES = [
@@ -301,7 +301,7 @@ def run(question, backend, review=False, log=True, mode="E", raw_data=None):
         return None
 
     def unverified_candidate(ans):
-        """A candidate state needs a historical verification output (brief §18), else the risk gate holds it back."""
+        """A candidate state needs a historical verification output, else the risk gate holds it back."""
         m = re.search(r"^ANALYTICAL_STATE:\s*(\S+)", ans or "", re.M)
         done = {c["tool"] for c in trace["tool_calls"] if "tool" in c and "error" not in c["result"]}
         return bool(m) and m.group(1) in CANDIDATE_STATES and not (done & VERIFY_TOOLS)
