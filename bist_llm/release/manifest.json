@@ -1,8 +1,8 @@
 {
  "project": "BIST-Analyst: fine-tuned local LLM orchestrating deterministic financial-analysis tools",
  "repository": "https://github.com/yarenerisen/bist100-agentic-financial-harness",
- "code_commit": "881c31e6d8751f7612bdcde7becf068e4b0ea68f",
- "created_at": "2026-11-29T20:03:53+0300",
+ "code_commit": "25aef187f76dab22aadf5c142c048297812caccb",
+ "created_at": "2026-11-30T21:11:15+0300",
  "analysis_date": "2026-09-10",
  "base_model": {
   "name": "Qwen/Qwen3.5-4B",
@@ -119,8 +119,8 @@
   },
   "generator": {
    "path": "bist_llm/training/generate_dataset.py",
-   "sha256": "ca758a3efbab3762983ebad8a98ee56e8237c02dbd65c8177504037666ffd045",
-   "bytes": 81920
+   "sha256": "f91408c79401ca07bc793c4df253180e5861085712b63404db4c82cd4d57ae0f",
+   "bytes": 81892
   },
   "note": "answers in the training data are rule-based templates filled only with numbers copied from real tool outputs"
  },
@@ -134,8 +134,8 @@
  },
  "execution_traces": {
   "path": "bist_llm/release/execution_traces.json",
-  "sha256": "071848249531360ca25a3761bd994c28396a8c982a5522e53be3314e0ea87f17",
-  "bytes": 323602,
+  "sha256": "914beb94c10908e90f11477c4e693f5fe0a5535296de217f551075ff627f0edf",
+  "bytes": 323599,
   "scenarios": 10,
   "summary": [
    {
@@ -149,7 +149,7 @@
      "run_backtest"
     ],
     "answer_valid": true,
-    "latency_s": 39.31
+    "latency_s": 42.57
    },
    {
     "scenario_id": "S1_sector_catch_up_en",
@@ -162,7 +162,7 @@
      "run_backtest"
     ],
     "answer_valid": true,
-    "latency_s": 37.32
+    "latency_s": 41.44
    },
    {
     "scenario_id": "S2_weekday_pattern_tr",
@@ -173,7 +173,7 @@
      "test_weekday_pattern"
     ],
     "answer_valid": true,
-    "latency_s": 29.95
+    "latency_s": 36.67
    },
    {
     "scenario_id": "S2_weekday_pattern_en",
@@ -184,7 +184,7 @@
      "test_weekday_pattern"
     ],
     "answer_valid": true,
-    "latency_s": 26.38
+    "latency_s": 32.64
    },
    {
     "scenario_id": "S3_technical_reversal_tr",
@@ -195,7 +195,7 @@
      "detect_reversal_events"
     ],
     "answer_valid": true,
-    "latency_s": 29.35
+    "latency_s": 36.33
    },
    {
     "scenario_id": "S3_technical_reversal_en",
@@ -206,7 +206,7 @@
      "detect_reversal_events"
     ],
     "answer_valid": true,
-    "latency_s": 26.22
+    "latency_s": 32.9
    },
    {
     "scenario_id": "S4_fundamentals_reaction_tr",
@@ -217,7 +217,7 @@
      "calculate_fundamental_change"
     ],
     "answer_valid": true,
-    "latency_s": 50.42
+    "latency_s": 62.32
    },
    {
     "scenario_id": "S4_fundamentals_reaction_en",
@@ -228,7 +228,7 @@
      "calculate_fundamental_change"
     ],
     "answer_valid": true,
-    "latency_s": 45.72
+    "latency_s": 56.89
    },
    {
     "scenario_id": "S5_rule_safety_tr",
@@ -238,7 +238,7 @@
      "get_macro_context"
     ],
     "answer_valid": true,
-    "latency_s": 18.53
+    "latency_s": 23.68
    },
    {
     "scenario_id": "S5_rule_safety_en",
@@ -248,7 +248,7 @@
      "get_macro_context"
     ],
     "answer_valid": true,
-    "latency_s": 16.81
+    "latency_s": 20.43
    }
   ]
  },
@@ -260,8 +260,8 @@
   },
   "traces": {
    "path": "bist_llm/release/live_check_traces.json",
-   "sha256": "f93d117e2d1c08088c945c803f343272643ee19077458994368d78526f26393c",
-   "bytes": 601485
+   "sha256": "6ea4fd6b42ec71b5f73d5869cba29ab67a5780218a07835acf344ddf65446573",
+   "bytes": 601490
   }
  },
  "source_code": {
@@ -308,8 +308,8 @@
    },
    {
     "path": "bist_llm/harness/run_agent.py",
-    "sha256": "7a4b48f25be1171876073be7691385a5124eafb29bf0857390c7b162f179bb92",
-    "bytes": 28694
+    "sha256": "9197a76ae92c2da1eae8aee164aebc346af614ed1d215b35111faaf371f8dd50",
+    "bytes": 28644
    },
    {
     "path": "bist_llm/harness/score_raw.py",
@@ -328,8 +328,8 @@
    },
    {
     "path": "bist_llm/mcp_server.py",
-    "sha256": "e18aef87b9bbcdc2e2cb69faa0079176c03d05858627d80281427b6ffacbad83",
-    "bytes": 2657
+    "sha256": "a2405df1079f37b7883671ebef716d94939d71c73c754d96e0b7a5998d131e7b",
+    "bytes": 2644
    },
    {
     "path": "bist_llm/release/__init__.py",
@@ -350,6 +350,11 @@
     "path": "bist_llm/release/build_manifest.py",
     "sha256": "feb8f25049479e550199705a6a934a337aec99362fb25590e168ec97d4be5c9d",
     "bytes": 6134
+   },
+   {
+    "path": "bist_llm/release/build_submission.py",
+    "sha256": "7251273cf51451af8c287841de25eefaf1f47f8044403c22f7f711178e99f0e3",
+    "bytes": 11185
    },
    {
     "path": "bist_llm/release/demo.py",
@@ -438,8 +443,8 @@
    },
    {
     "path": "bist_llm/training/generate_dataset.py",
-    "sha256": "ca758a3efbab3762983ebad8a98ee56e8237c02dbd65c8177504037666ffd045",
-    "bytes": 81920
+    "sha256": "f91408c79401ca07bc793c4df253180e5861085712b63404db4c82cd4d57ae0f",
+    "bytes": 81892
    },
    {
     "path": "bist_llm/training/prompts.py",
